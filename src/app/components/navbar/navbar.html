@@ -1,0 +1,67 @@
+<header class="border-line/60 bg-ink/80 border-b backdrop-blur-md">
+  <nav
+    aria-label="Κύρια πλοήγηση"
+    class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-2 px-4 py-3 sm:px-6"
+  >
+    <a
+      href="#main"
+      aria-label="Control Alt Life, αρχή σελίδας"
+      class="flex min-h-11 items-center rounded text-sm md:text-xs lg:text-sm"
+    >
+      <app-kbd-logo />
+    </a>
+
+    <div class="hidden items-center md:flex lg:gap-1">
+      @for (section of sections; track section.href) {
+        <a
+          [href]="section.href"
+          class="text-muted hover:text-text flex min-h-11 items-center rounded px-1.5 text-sm font-medium transition-colors lg:px-3"
+          >{{ section.label }}</a
+        >
+      }
+    </div>
+
+    <a
+      [href]="spotify.url"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="key-btn key-btn-primary hidden px-3 md:inline-flex lg:px-4"
+    >
+      <app-icon name="spotify" class="md:hidden lg:inline-block" />
+      Ακούστε στο Spotify
+    </a>
+
+    <button
+      #menuButton
+      type="button"
+      class="key-btn px-0 md:hidden"
+      aria-controls="mobile-menu"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-label]="menuOpen() ? 'Κλείσιμο μενού' : 'Άνοιγμα μενού'"
+      (click)="menuOpen.set(!menuOpen())"
+    >
+      <app-icon [name]="menuOpen() ? 'close' : 'menu'" />
+    </button>
+
+    <div id="mobile-menu" class="w-full pt-3 pb-2 md:hidden" [hidden]="!menuOpen()">
+      @for (section of sections; track section.href) {
+        <a
+          [href]="section.href"
+          class="border-line/60 flex min-h-12 items-center border-t text-base font-medium"
+          (click)="menuOpen.set(false)"
+          >{{ section.label }}</a
+        >
+      }
+      <a
+        [href]="spotify.url"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="key-btn key-btn-primary mt-3 w-full"
+        (click)="menuOpen.set(false)"
+      >
+        <app-icon name="spotify" />
+        Ακούστε στο Spotify
+      </a>
+    </div>
+  </nav>
+</header>

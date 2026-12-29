@@ -1,0 +1,90 @@
+<ng-template #playButton>
+  <button
+    type="button"
+    class="key-btn key-btn-primary px-0"
+    [class.size-14]="!compact()"
+    [attr.aria-label]="player.playing() ? 'Παύση' : 'Αναπαραγωγή'"
+    (click)="player.toggle()"
+  >
+    <app-icon [name]="player.playing() ? 'pause' : 'play'" class="size-6" />
+  </button>
+</ng-template>
+
+<ng-template #seekBar>
+  <input
+    type="range"
+    class="seek absolute inset-0 size-full rounded"
+    aria-label="Θέση αναπαραγωγής"
+    min="0"
+    step="5"
+    [max]="player.episode().durationSeconds"
+    [value]="player.position()"
+    [attr.aria-valuetext]="elapsed() + ' από ' + total()"
+    (input)="seek($event)"
+  />
+</ng-template>
+
+@if (compact()) {
+  <div class="flex items-center gap-3">
+    <ng-container [ngTemplateOutlet]="playButton" />
+    <div class="relative h-11 min-w-0 flex-1">
+      <div class="bg-line absolute inset-x-2 top-1/2 h-1 -translate-y-1/2 rounded-full">
+        <div class="bg-life h-full rounded-full" [style.width.%]="100 - unplayedPercent()"></div>
+      </div>
+      <ng-container [ngTemplateOutlet]="seekBar" />
+    </div>
+    <span class="text-muted font-mono text-xs tabular-nums">{{ elapsed() }} / {{ total() }}</span>
+    <button
+      type="button"
+      class="key-btn px-0 font-mono"
+      [attr.aria-label]="'Ταχύτητα ' + player.speed() + 'x. Αλλαγή ταχύτητας'"
+      (click)="cycleSpeed()"
+    >
+      {{ player.speed() }}x
+    </button>
+  </div>
+} @else {
+  <div class="relative h-20">
+    <svg
+      aria-hidden="true"
+      preserveAspectRatio="none"
+      class="text-line absolute inset-y-0 left-2 h-full w-[calc(100%-1rem)]"
+      [attr.viewBox]="waveViewBox"
+    >
+      <path fill="currentColor" [attr.d]="waveform()" />
+    </svg>
+    <svg
+      aria-hidden="true"
+      preserveAspectRatio="none"
+      class="text-life absolute inset-y-0 left-2 h-full w-[calc(100%-1rem)]"
+      [attr.viewBox]="waveViewBox"
+      [style.clip-path]="'inset(0 ' + unplayedPercent() + '% 0 0)'"
+    >
+      <path fill="currentColor" [attr.d]="waveform()" />
+    </svg>
+    <ng-container [ngTemplateOutlet]="seekBar" />
+  </div>
+
+  <div class="text-muted mt-2 flex justify-between px-2 font-mono text-xs tabular-nums">
+    <span>{{ elapsed() }}</span>
+    <span>{{ total() }}</span>
+  </div>
+
+  <div class="mt-4 flex items-center justify-between gap-4">
+    <ng-container [ngTemplateOutlet]="playButton" />
+    <div role="group" aria-label="Ταχύτητα αναπαραγωγής" class="flex gap-2">
+      @for (speed of speeds; track speed) {
+        <button
+          type="button"
+          class="key-btn px-3 font-mono"
+          [class.text-life]="player.speed() === speed"
+          [class.border-life]="player.speed() === speed"
+          [attr.aria-pressed]="player.speed() === speed"
+          (click)="player.setSpeed(speed)"
+        >
+          {{ speed }}x
+        </button>
+      }
+    </div>
+  </div>
+}

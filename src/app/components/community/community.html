@@ -1,0 +1,64 @@
+<section
+  id="community"
+  aria-labelledby="community-title"
+  class="mx-auto max-w-6xl scroll-mt-12 px-4 pb-16 sm:px-6 md:pb-24"
+>
+  <h2 id="community-title" class="text-3xl font-bold tracking-tight sm:text-4xl">Κοινότητα</h2>
+  <p class="text-muted mt-3 max-w-xl leading-relaxed">
+    Η κουβέντα δεν τελειώνει όταν κλείνει το μικρόφωνο.
+  </p>
+
+  <div class="mt-10 grid gap-5 lg:grid-cols-[1.35fr_1fr]">
+    <article
+      class="border-life/40 from-life/15 to-signal/10 flex flex-col items-start rounded-2xl border bg-linear-to-br p-6 sm:p-8"
+    >
+      <app-icon name="discord" class="text-life size-10" />
+      <h3 class="mt-5 text-2xl font-bold sm:text-3xl">Μπες στη συζήτηση στο Discord</h3>
+      <p class="text-muted mt-3 mb-8 max-w-md leading-relaxed">
+        Πες μας πού διαφωνείς, πρότεινε θέμα για επόμενο επεισόδιο και μίλα με άλλους engineers που
+        περνάνε τα ίδια.
+      </p>
+      <a
+        [href]="discord.url"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="key-btn key-btn-primary mt-auto"
+      >
+        Μπες στο Discord
+      </a>
+    </article>
+
+    <article class="glass rounded-2xl p-6 sm:p-8">
+      <h3 class="text-xl font-bold">Newsletter</h3>
+      <p class="text-muted mt-2 leading-relaxed">Ένα email με κάθε νέο επεισόδιο. Τίποτα άλλο.</p>
+
+      <form class="mt-6" [formGroup]="form" (ngSubmit)="submit()">
+        <label for="email" class="text-sm font-medium">Email</label>
+        <input
+          #emailInput
+          id="email"
+          type="email"
+          autocomplete="email"
+          formControlName="email"
+          class="bg-ink mt-2 min-h-12 w-full rounded-lg border px-3.5 text-base"
+          [class]="emailError ? 'border-danger' : 'border-line'"
+          [attr.aria-invalid]="emailError ? 'true' : null"
+          [attr.aria-describedby]="emailError ? 'email-error' : null"
+          aria-required="true"
+          (input)="submitted.set(false)"
+        />
+        @if (emailError; as error) {
+          <p id="email-error" class="text-danger mt-2 text-sm">{{ error }}</p>
+        }
+        <button type="submit" class="key-btn mt-4 w-full">Εγγραφή</button>
+        <p role="status" class="text-sm leading-relaxed">
+          @if (submitted()) {
+            <span class="mt-4 block">
+              Οι εγγραφές δεν έχουν ανοίξει ακόμα. Το email σου δεν αποθηκεύτηκε.
+            </span>
+          }
+        </p>
+      </form>
+    </article>
+  </div>
+</section>
