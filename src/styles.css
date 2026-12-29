@@ -1,3 +1,157 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
+@theme {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --color-ink: #0b0f19;
+  --color-panel: #131a29;
+  --color-key: #1c2538;
+  --color-key-edge: #060910;
+  --color-line: #2a354b;
+  --color-text: #f1f5f9;
+  --color-muted: #a3b1c6;
+  --color-life: #10b981;
+  --color-life-edge: #05694a;
+  --color-signal: #06b6d4;
+  --color-danger: #fca5a5;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    /* Keeps anchored headings and focused controls clear of the navbar and mini-player. */
+    scroll-padding-block: 4.25rem 9rem;
+  }
+
+  body {
+    @apply bg-ink text-text font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+}
+
+@utility glass {
+  background: color-mix(in srgb, var(--color-panel) 72%, transparent);
+  border: 1px solid color-mix(in srgb, white 10%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+/* Static keycap, sized in em so it scales with the surrounding text. */
+@utility keycap {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.4em 0.6em;
+  border-radius: 0.4em;
+  border: 1px solid var(--color-line);
+  background: var(--color-key);
+  box-shadow: 0 0.2em 0 var(--color-key-edge);
+}
+
+/* Pressable key. The lower edge collapses as the key travels down. */
+@utility key-btn {
+  --edge: var(--color-key-edge);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding-inline: 1rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-key);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 0 var(--edge);
+  transition:
+    transform 150ms ease-out,
+    box-shadow 150ms ease-out;
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--edge);
+    }
+  }
+
+  &:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--edge);
+  }
+}
+
+@utility key-btn-primary {
+  --edge: var(--color-life-edge);
+  border-color: var(--color-life);
+  background: var(--color-life);
+  color: var(--color-ink);
+}
+
+@utility grid-backdrop {
+  background-image:
+    linear-gradient(to right, rgb(148 163 184 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 163 184 / 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black 40%, transparent);
+}
+
+/* Range input laid over a waveform or a line. The 16px thumb draws a thin playhead,
+   so the visual underneath must be inset by 8px on each side to line up with it. */
+@utility seek {
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+
+  &::-webkit-slider-runnable-track {
+    height: 100%;
+  }
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 100%;
+    background: linear-gradient(var(--color-text), var(--color-text)) center / 2px 100% no-repeat;
+  }
+
+  &::-moz-range-thumb {
+    width: 16px;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    background: linear-gradient(var(--color-text), var(--color-text)) center / 2px 100% no-repeat;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
